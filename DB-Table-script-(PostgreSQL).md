@@ -16,9 +16,9 @@ create table members
 (
 	id			serial 					not null
 ,	user_id		integer					not null
-,	profile		character verify(1000)
-,	is_active	character verify(1) 	not null	default 'W'
-,	is_admin	character verify(1) 	not null	default 'D'
+,	profile		character varying(1000)
+,	is_active	character varying(1) 	not null	default 'W'
+,	is_admin	character varying(1) 	not null	default 'D'
 ,	created_at	timestamp(0) without time zone
 ,	updated_at	timestamp(0) without time zone
 ,	constraint mempers_pkey 		primary key(id)
@@ -40,7 +40,7 @@ create table access_logs
 (
 	id			serial				 not null
 ,	user_id		integer				 not null
-,	type		character verying(1) not null 
+,	type		character varying(1) not null 
 ,	access_time	timestamp(0) without time zone	default current_timestamp
 ,	constraint access_logs_pkey			primary key(id)
 ,	constraint access_logs_fkey_user	foreign key(user_id)
