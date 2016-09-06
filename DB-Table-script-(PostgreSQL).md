@@ -28,6 +28,8 @@ create table members
 )
 ;
 
+alter table members owner to developer;
+
 create index members_ix_01 on members using btree (is_active, is_admin);
 ~~~
 
@@ -48,4 +50,6 @@ create table access_logs
 		on update no action no delete no action
 )
 ;
+
+alter table access_logs owner to developer;
 ~~~
